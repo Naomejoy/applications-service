@@ -14,20 +14,18 @@ type Config struct {
 func LoadConfig() Config {
 
 	return Config{
-		DB_HOST:     getEnv("DB_HOST", "localhost "),
+		DB_HOST:     getEnv("DB_HOST", "127.0.0.1"),
 		DB_PORT:     getEnv("DB_PORT", "5432"),
-		DB_NAME:     getEnv("DB_NAME", "application_db"),
+		DB_NAME:     getEnv("DB_NAME", "applications_db"),
 		DB_USER:     getEnv("DB_USER", "postgres"),
 		DB_PASSWORD: getEnv("DB_PASSWORD", "1234"),
-		ServerPort:  getEnv("ServerPort", "8082"),
+		ServerPort:  getEnv("SERVER_PORT", "8082"),
 	}
 }
 
 func getEnv(Key, defaultVal string) string {
 	if Value, exists := os.LookupEnv(Key); exists {
-
 		return Value
 	}
 	return defaultVal
-
 }

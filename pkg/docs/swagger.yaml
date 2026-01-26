@@ -1,0 +1,183 @@
+basePath: /
+definitions:
+  handlers.Application:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  handlers.CreateApplicationRequest:
+    properties:
+      name:
+        type: string
+      user_id:
+        type: integer
+    required:
+    - name
+    - user_id
+    type: object
+host: localhost:8082
+info:
+  contact:
+    email: your.email@example.com
+    name: Your Name
+  description: API for managing applications
+  title: Applications Service API
+  version: "1.0"
+paths:
+  /applications:
+    get:
+      consumes:
+      - application/json
+      description: Get a list of all applications with pagination
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: pageSize
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of applications
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get all applications
+      tags:
+      - applications
+    post:
+      consumes:
+      - application/json
+      description: Create a new application
+      parameters:
+      - description: Application data
+        in: body
+        name: application
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.CreateApplicationRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Application created
+          schema:
+            $ref: '#/definitions/handlers.Application'
+        "400":
+          description: Invalid request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Server error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Create a new application
+      tags:
+      - applications
+  /applications/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete an application by ID
+      parameters:
+      - description: Application ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Application deleted
+        "404":
+          description: Application not found
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Delete an application
+      tags:
+      - applications
+    get:
+      consumes:
+      - application/json
+      description: Get a single application by its ID
+      parameters:
+      - description: Application ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Application details
+          schema:
+            $ref: '#/definitions/handlers.Application'
+        "404":
+          description: Application not found
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get an application by ID
+      tags:
+      - applications
+    put:
+      consumes:
+      - application/json
+      description: Update an existing application
+      parameters:
+      - description: Application ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated application data
+        in: body
+        name: application
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.CreateApplicationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Application updated
+          schema:
+            $ref: '#/definitions/handlers.Application'
+        "400":
+          description: Invalid request
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Application not found
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Update an application
+      tags:
+      - applications
+schemes:
+- http
+swagger: "2.0"
