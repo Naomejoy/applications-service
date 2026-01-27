@@ -8,7 +8,7 @@ import (
 
 type ApplicationFileType struct {
 	ID            uint   `gorm:"primaryKey"`
-	ApplicationID uint   `gorm:"index;not null"` // FK
+	ApplicationID uint   `gorm:"index;not null"`
 	FileType      string `gorm:"size:100;not null"`
 	CreatedAt     time.Time
 	UpdatedAt     time.Time

@@ -1,16 +1,17 @@
 package dto
 
 type CreateApplicationRequest struct {
-	Name string `json:"name" binding:"required,min=3"`
+	UserID uint   `json:"user_id"`
+	Name   string `json:"name"`
 }
 
 type UpdateApplicationRequest struct {
-	Name string `json:"name" binding:"required,min=3"`
+	Name string `json:"name"`
 }
 
-type ApplicationResponse struct {
-	ID        uint   `json:"id"`
-	UserID    uint   `json:"userId"`
-	Name      string `json:"name"`
-	CreatedAt string `json:"createdAt"`
+type ListApplicationRequest struct {
+	UserID   uint   `json:"user_id"`
+	Name     string `json:"name"`
+	Page     int    `json:"page"`
+	PageSize int    `json:"page_size"`
 }
